@@ -64,10 +64,10 @@ kotlin {
         macosMain.dependencies {
             implementation(libs.ktor.client.darwin)
         }
-        linuxMain.dependencies {
+        linuxX64Main.dependencies {
             implementation(libs.ktor.client.curl)
         }
-        mingwMain.dependencies {
+        mingwX64Main.dependencies {
             implementation(libs.ktor.client.winhttp)
         }
     }
