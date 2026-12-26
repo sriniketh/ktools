@@ -24,7 +24,6 @@ repositories {
 }
 
 kotlin {
-    macosX64()
     macosArm64()
     linuxX64()
     mingwX64()
@@ -162,6 +161,12 @@ tasks.withType<Detekt>().configureEach {
         sarif.required.set(false)
         md.required.set(false)
     }
+}
+
+// With a single macOS target Kotlin has no macosMain metadata compilation, so there is no detektMetadataMacosMain
+// task. Check macosMain through the target's own task instead.
+tasks.matching { it.name == "detektMacosArm64Main" }.configureEach {
+    (this as Detekt).source("src/macosMain/kotlin")
 }
 
 // In this KMP project the base `detekt` lifecycle task has no sources of its own; the actual

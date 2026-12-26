@@ -4,7 +4,6 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64) T=MacosArm64; D=macosArm64 ;;
-  Darwin-x86_64) T=MacosX64; D=macosX64 ;;
   Linux-x86_64) T=LinuxX64; D=linuxX64 ;;
   *) echo "unsupported host" >&2; exit 2 ;;
 esac

@@ -10,7 +10,6 @@ import platform.Foundation.NSBundle
 import platform.posix.chmod
 import platform.posix.errno
 import platform.posix.strerror
-import kotlin.experimental.ExperimentalNativeApi
 
 private const val EXECUTABLE_MODE = 0b111_101_101
 
@@ -26,6 +25,4 @@ internal actual fun makeExecutable(path: Path) {
     }
 }
 
-@OptIn(ExperimentalNativeApi::class)
-internal actual val currentReleaseTarget: ReleaseTarget =
-    if (Platform.cpuArchitecture == CpuArchitecture.ARM64) ReleaseTarget.MACOS_ARM64 else ReleaseTarget.MACOS_X64
+internal actual val currentReleaseTarget: ReleaseTarget = ReleaseTarget.MACOS_ARM64

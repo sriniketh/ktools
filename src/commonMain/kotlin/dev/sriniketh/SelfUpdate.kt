@@ -44,7 +44,6 @@ internal data class GitHubAsset(
  */
 internal enum class ReleaseTarget(val assetName: String) {
     MACOS_ARM64("macos-arm-ktools.kexe"),
-    MACOS_X64("macos-x64-ktools.kexe"),
     LINUX_X64("linux-x64-ktools.kexe"),
     WINDOWS_X64("windows-x64-ktools.exe"),
 }

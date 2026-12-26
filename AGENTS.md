@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-ktools is a Kotlin Multiplatform (KMP) CLI utility providing developer tools: UUID generation, time conversions, hashing (MD5/SHA1/SHA256/SHA512), base64 encoding/decoding, JSON pretty-printing, self-update from GitHub releases, and `ktools init`, which installs the bundled agent skills into AI coding agents. It compiles to native executables for macOS (ARM64/x64), Linux (x64), and Windows (x64).
+ktools is a Kotlin Multiplatform (KMP) CLI utility providing developer tools: UUID generation, time conversions, hashing (MD5/SHA1/SHA256/SHA512), base64 encoding/decoding, JSON pretty-printing, self-update from GitHub releases, and `ktools init`, which installs the bundled agent skills into AI coding agents. It compiles to native executables for macOS (ARM64), Linux (x64), and Windows (x64).
 
 ## Build & Run
 
@@ -10,7 +10,6 @@ ktools is a Kotlin Multiplatform (KMP) CLI utility providing developer tools: UU
 ./gradlew build                                          # Build all targets
 ./gradlew runDebugExecutableMacosArm64 -PrunArgs="uuid"  # Run locally with args (host-specific; see `./gradlew tasks --all | grep run`)
 ./gradlew macosArm64Binaries                             # Build macOS ARM binary
-./gradlew macosX64Binaries                               # Build macOS x64 binary
 ./gradlew linuxX64Binaries                               # Build Linux binary
 ./gradlew mingwX64Binaries                               # Build Windows binary
 ```
@@ -84,7 +83,7 @@ plugins/ktools/                          # Agent plugin for users of ktools (Cla
 ```bash
 ./gradlew detektMetadataCommonMain       # Check common sources
 ./gradlew detektMetadataNativeMain       # Check native sources
-./gradlew detektMetadataMacosMain        # Check macOS sources
+./gradlew detektMacosArm64Main           # Check macOS sources
 ```
 
 - **Detekt** (v1.23.8) is configured in `build.gradle.kts` with `detekt.yml` at the project root

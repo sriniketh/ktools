@@ -3,7 +3,7 @@
 # ktools
 
 ktools is a command line application that provides useful developer tools. It's built as a kotlin multiplatform project
-and is currently available for macos (both X64 and ARM), linux and windows targets.
+and is currently available for macos (ARM), linux and windows targets.
 
 ## Commands
 
