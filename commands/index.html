@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -49,7 +49,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -465,6 +465,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ktools-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ktools init
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -647,6 +658,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ktools-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ktools init
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -692,6 +714,7 @@ Commands:
   decode       Decode text content
   prettyprint  Pretty print content
   update       Update ktools to the latest release
+  init         Install the ktools skills into your AI coding agents
 </code></pre>
 <h2 id="ktools-version">ktools --version</h2>
 <pre><code class="language-text">ktools version v0.5.0-19-g6b1c7a0
@@ -841,6 +864,83 @@ from the same release, so it does not prove the release itself is genuine. For t
 build provenance attestations, which you can verify with:</p>
 <pre><code class="language-text">gh attestation verify &lt;path-to-ktools&gt; --repo sriniketh/ktools
 </code></pre>
+<h2 id="ktools-init">ktools init</h2>
+<pre><code class="language-text">Usage: ktools init [&lt;options&gt;]
+
+  Install the ktools skills into your AI coding agents
+
+Options:
+  --agent=(claude|codex|gemini|copilot|cursor|opencode|agents)
+               Agent to install skills for, instead of every agent found.
+               Repeat for more than one.
+  --uninstall  Remove the skills ktools installed
+  --force      Replace skill directories that ktools did not install
+  --dry-run    Show what would change without writing anything
+  -h, --help   Show this message and exit
+</code></pre>
+<p><code>ktools init</code> installs the <a href="https://github.com/sriniketh/ktools/tree/main/plugins/ktools">ktools agent skills</a>, which
+teach AI coding agents when and how to use ktools. The skills are built into the binary, so each ktools release
+installs the skills for its own commands. It installs for every agent it finds a config directory for, or only the
+ones named with <code>--agent</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th><code>--agent</code></th>
+<th>Found by</th>
+<th>Skills directory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>claude</code></td>
+<td><code>~/.claude</code> (or <code>$CLAUDE_CONFIG_DIR</code>)</td>
+<td><code>~/.claude/skills</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>codex</code></td>
+<td><code>~/.codex</code> (or <code>$CODEX_HOME</code>)</td>
+<td><code>~/.agents/skills</code></td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>gemini</code></td>
+<td><code>~/.gemini</code></td>
+<td><code>~/.agents/skills</code></td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td><code>copilot</code></td>
+<td><code>~/.copilot</code></td>
+<td><code>~/.agents/skills</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>cursor</code></td>
+<td><code>~/.cursor</code></td>
+<td><code>~/.agents/skills</code></td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><code>opencode</code></td>
+<td><code>~/.config/opencode</code></td>
+<td><code>~/.agents/skills</code></td>
+</tr>
+<tr>
+<td>Other agents</td>
+<td><code>agents</code></td>
+<td><code>~/.agents</code></td>
+<td><code>~/.agents/skills</code></td>
+</tr>
+</tbody>
+</table>
+<p>Agents that read the shared <code>~/.agents/skills</code> directory get one copy between them. Run <code>ktools init</code> again after
+<code>ktools update</code> to bring the skills up to date; skills that are already current are left alone, and skills dropped
+from a release are removed. Each installed skill directory holds a <code>.ktools-skill</code> file recording the ktools version
+that installed it. <code>init</code> only updates or removes directories with that file, so it never overwrites a skill of your
+own with the same name unless you pass <code>--force</code>.</p>
 
 
 
@@ -938,10 +1038,10 @@ build provenance attestations, which you can verify with:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.path", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.path", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
