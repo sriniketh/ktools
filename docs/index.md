@@ -1,6 +1,6 @@
 # What is ktools?
 
-ktools is a command line application that provides useful developer tools. It's built as a kotlin multiplatform project and is currently available for macos (both X64 and ARM), linux and windows targets.
+ktools is a command line application that provides useful developer tools. It's built as a kotlin multiplatform project and is currently available for macos (ARM), linux and windows targets.
 
 ## Commands
 
@@ -23,7 +23,7 @@ ktools ships skills that teach AI coding agents (Claude Code, Codex, Gemini CLI,
 
 ## Releases
 
-ktools is available as an executable for MacOS ARM, MacOS x64, Linux x64 and Windows x64 systems. Find the latest release [here](https://github.com/sriniketh/ktools/releases). 
+ktools is available as an executable for MacOS ARM, Linux x64 and Windows x64 systems. Find the latest release [here](https://github.com/sriniketh/ktools/releases). 
 
 To update an installed ktools, run `ktools update`. It downloads the latest release for your platform, checks it against the release's SHA-256 checksums to catch a corrupted or truncated download, and replaces the executable. Run `ktools update --check` to only see whether an update is available.
 

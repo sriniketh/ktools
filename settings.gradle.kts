@@ -8,7 +8,7 @@ pluginManagement {
 dependencyResolutionManagement {
     versionCatalogs {
         create("libs") {
-            version("kotlin", "2.3.10")
+            version("kotlin", "2.5.0")
             version("okio", "3.18.2")
 
             plugin("gradle-versions", "com.github.ben-manes.versions").version("0.67.0")
@@ -23,8 +23,8 @@ dependencyResolutionManagement {
             library("okio-core", "com.squareup.okio", "okio").versionRef("okio")
             library("okio-fakefilesystem", "com.squareup.okio", "okio-fakefilesystem").versionRef("okio")
             library("kotlinx-datetime", "org.jetbrains.kotlinx", "kotlinx-datetime").version("0.9.0-0.6.x-compat")
-            library("clikt", "com.github.ajalt.clikt", "clikt").version("5.1.0")
-            library("kotlinx-serialization", "org.jetbrains.kotlinx", "kotlinx-serialization-json").version("1.11.0")
+            library("clikt", "com.github.ajalt.clikt", "clikt").version("5.2.1")
+            library("kotlinx-serialization", "org.jetbrains.kotlinx", "kotlinx-serialization-json").version("1.13.0")
             version("ktor", "3.6.3")
             library("ktor-client", "io.ktor", "ktor-client-core").versionRef("ktor")
             library("ktor-client-curl", "io.ktor", "ktor-client-curl").versionRef("ktor")

@@ -24,7 +24,6 @@ repositories {
 }
 
 kotlin {
-    macosX64()
     macosArm64()
     linuxX64()
     mingwX64()
@@ -61,7 +60,7 @@ kotlin {
         nativeTest.dependencies {
             implementation(libs.ktor.client.mock)
         }
-        macosMain.dependencies {
+        macosArm64Main.dependencies {
             implementation(libs.ktor.client.darwin)
         }
         linuxX64Main.dependencies {
