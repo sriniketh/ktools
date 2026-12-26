@@ -41,7 +41,7 @@ src/
 │   ├── SelfUpdatePlatform.kt            # expect declarations for the update command's platform hooks
 │   ├── Environment.kt                   # Environment variables and home directory
 │   └── *Command.kt                      # One file per CLI command
-├── macosMain/, linuxMain/, mingwMain/   # actuals: executable path, chmod, release target
+├── macosArm64Main/, linuxMain/, mingwMain/  # actuals: executable path, chmod, release target
 └── nativeTest/kotlin/dev.sriniketh/     # CLI integration tests
 plugins/ktools/                          # Agent plugin for users of ktools (Claude, Codex and Agent Plugins manifests)
 └── skills/<skill>/SKILL.md              # Skills bundled into the binary and installed by `ktools init`
