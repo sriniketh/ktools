@@ -41,7 +41,7 @@ src/
 │   ├── SelfUpdatePlatform.kt            # expect declarations for the update command's platform hooks
 │   ├── Environment.kt                   # Environment variables and home directory
 │   └── *Command.kt                      # One file per CLI command
-├── macosArm64Main/, linuxMain/, mingwMain/  # actuals: executable path, chmod, release target
+├── macosArm64Main/, linuxX64Main/, mingwX64Main/  # actuals: executable path, chmod, release target
 └── nativeTest/kotlin/dev.sriniketh/     # CLI integration tests
 plugins/ktools/                          # Agent plugin for users of ktools (Claude, Codex and Agent Plugins manifests)
 └── skills/<skill>/SKILL.md              # Skills bundled into the binary and installed by `ktools init`
@@ -84,12 +84,14 @@ plugins/ktools/                          # Agent plugin for users of ktools (Cla
 ./gradlew detektMetadataCommonMain       # Check common sources
 ./gradlew detektMetadataNativeMain       # Check native sources
 ./gradlew detektMacosArm64Main           # Check macOS sources
+./gradlew detektLinuxX64Main             # Check Linux sources
+./gradlew detektMingwX64Main             # Check Windows sources
 ```
 
 - **Detekt** (v1.23.8) is configured in `build.gradle.kts` with `detekt.yml` at the project root
 - `buildUponDefaultConfig = true` — extends the default ruleset
 - Generated code (`build/`, `BuildConfig.kt`) is excluded
-- In KMP, the base `detekt` task has no sources — use source-set tasks (e.g., `detektMetadataCommonMain`, `detektMetadataNativeMain`). Per-target tasks such as `detektMacosArm64Main` report NO-SOURCE, and `linuxMain`/`mingwMain` have no detekt task
+- In KMP, the base `detekt` task has no sources — use source-set tasks (e.g., `detektMetadataCommonMain`, `detektMetadataNativeMain`) for shared sources and per-target tasks (e.g., `detektLinuxX64Main`) for platform sources. Put sources for a single-target platform in the target's own source set (`linuxX64Main`, not `linuxMain`), otherwise no detekt task checks them
 
 ## Dependencies
 
