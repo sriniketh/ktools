@@ -1,0 +1,42 @@
+name: retry-unacquired-runners
+
+# Re-runs `build` when its only failures are jobs that GitHub never assigned a runner to.
+on:
+  workflow_run:
+    workflows: [ "build" ]
+    types: [ completed ]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    # 3 runs in total: the original plus 2 retries.
+    if: >-
+      contains(fromJSON('["failure", "cancelled"]'), github.event.workflow_run.conclusion) &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - name: Re-run if the only failures are unacquired runners
+        run: |
+          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs" --paginate \
+            --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | .id')
+          [ -n "$jobs" ] || exit 0
+
+          for id in $jobs; do
+            hit=$(gh api "repos/$REPO/check-runs/$id/annotations" \
+              --jq 'any(.[]; .message | contains("not acquired by Runner"))')
+            if [ "$hit" != "true" ]; then
+              echo "Job $id failed for another reason; not retrying."
+              exit 0
+            fi
+          done
+
+          sleep 300 # give runner capacity time to recover
+          gh run rerun "$RUN_ID" --repo "$REPO" --failed
